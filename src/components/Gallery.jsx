@@ -1,54 +1,202 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Expand, Images, X } from 'lucide-react'
-import { kosData } from '../data/kosData'
 import './Gallery.css'
 
 const CATEGORIES = ['Semua', 'Hunian', 'Kamar', 'Fasilitas']
 
+const GALLERY_ITEMS = [
+  {
+    id: 'tampak-depan',
+    title: 'Tampak Depan Bryna Kos',
+    category: 'Hunian',
+    src: '/images/hero/WhatsApp%20Image%202026-12-14%20at%2020.21.54.jpeg',
+    caption: 'Fasad depan bangunan Bryna Kos dua lantai dengan pagar pengaman dan area parkir.',
+  },
+  {
+    id: 'lorong-utama',
+    title: 'Lorong Utama Kamar Kos',
+    category: 'Hunian',
+    src: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.51.jpeg',
+    caption: 'Koridor hunian yang bersih, terang, dan rapi dengan deretan kamar bernomor.',
+  },
+  {
+    id: 'pintu-kamar-07',
+    title: 'Pintu Kamar 07',
+    category: 'Kamar',
+    src: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.47%20(1).jpeg',
+    caption: 'Pintu kayu bernomor kamar lengkap dengan jendela kaca dan meteran listrik mandiri.',
+  },
+  {
+    id: 'area-kamar-05',
+    title: 'Area Pintu Kamar 05',
+    category: 'Hunian',
+    src: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.51%20(1).jpeg',
+    caption: 'Akses koridor menuju kamar 05 dengan pencahayaan alami dan meteran listrik per kamar.',
+  },
+  {
+    id: 'interior-kasur',
+    title: 'Interior Kamar & Kasur',
+    category: 'Kamar',
+    src: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.47.jpeg',
+    caption: 'Suasana dalam kamar dengan kasur nyaman dan lantai keramik bersih.',
+  },
+  {
+    id: 'meja-belajar-lemari',
+    title: 'Meja Belajar & Lemari Pakaian',
+    category: 'Kamar',
+    src: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.52.jpeg',
+    caption: 'Set meja belajar, kursi, rak dinding, dan lemari pakaian minimalis di dalam kamar.',
+  },
+  {
+    id: 'unit-ac-kamar',
+    title: 'Unit AC Kamar',
+    category: 'Kamar',
+    src: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.50%20(2).jpeg',
+    caption: 'Pendingin udara (AC) di setiap kamar untuk kenyamanan istirahat dan belajar.',
+  },
+  {
+    id: 'kamar-mandi-pribadi',
+    title: 'Kamar Mandi Pribadi',
+    category: 'Kamar',
+    src: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.50%20(1).jpeg',
+    caption: 'Kamar mandi dalam yang bersih dengan ventilasi udara dan cahaya alami.',
+  },
+  {
+    id: 'balkon-atas',
+    title: 'Balkon Lantai Atas',
+    category: 'Hunian',
+    src: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.48.jpeg',
+    caption: 'Area balkon lantai atas dengan pemandangan lingkungan sekitar yang asri.',
+  },
+  {
+    id: 'teras-balkon',
+    title: 'Teras Balkon & Lingkungan Sekitar',
+    category: 'Hunian',
+    src: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.48%20(1).jpeg',
+    caption: 'Teras balkon luas dan terbuka dengan sirkulasi udara yang segar.',
+  },
+  {
+    id: 'dapur-bersama',
+    title: 'Area Dapur Bersama',
+    category: 'Fasilitas',
+    src: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.49.jpeg',
+    caption: 'Dapur bersama dilengkapi kabinet penyimpanan, wastafel, kompor, dan kulkas.',
+  },
+  {
+    id: 'area-wifi-bersama',
+    title: 'Area Wi-Fi & Ruang Bersama',
+    category: 'Fasilitas',
+    src: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.49%20(2).jpeg',
+    caption: 'Area bersama yang dilengkapi router Wi-Fi, televisi, dan kabinet penyimpanan.',
+  },
+  {
+    id: 'rak-sepatu',
+    title: 'Rak Sepatu Penghuni',
+    category: 'Fasilitas',
+    src: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.48%20(2).jpeg',
+    caption: 'Rak sepatu tertata rapi untuk menjaga kebersihan dan kerapian area lorong.',
+  },
+  {
+    id: 'akses-tangga',
+    title: 'Akses Tangga & Pintu Besi',
+    category: 'Hunian',
+    src: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.50.jpeg',
+    caption: 'Tangga menuju lantai atas yang dilengkapi pintu pengaman.',
+  },
+  {
+    id: 'toren-air',
+    title: 'Area Toren Air Atas',
+    category: 'Fasilitas',
+    src: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.49%20(1).jpeg',
+    caption: 'Tangki penampungan air bersih berkapasitas besar untuk suplai air harian.',
+  },
+]
+
 function Gallery() {
   const [selectedCategory, setSelectedCategory] = useState('Semua')
   const [activeIndex, setActiveIndex] = useState(null)
+  const closeButtonRef = useRef(null)
+  const lastTriggerRef = useRef(null)
 
   const filteredItems =
     selectedCategory === 'Semua'
-      ? kosData.gallery
-      : kosData.gallery.filter((item) => item.category === selectedCategory)
+      ? GALLERY_ITEMS
+      : GALLERY_ITEMS.filter((item) => item.category === selectedCategory)
 
   const activeItem = activeIndex !== null ? filteredItems[activeIndex] : null
+
+  const closeLightbox = useCallback(() => {
+    setActiveIndex(null)
+    if (lastTriggerRef.current) {
+      lastTriggerRef.current.focus()
+      lastTriggerRef.current = null
+    }
+  }, [])
+
+  const showPrevious = useCallback(() => {
+    setActiveIndex((prev) =>
+      prev === null ? null : (prev - 1 + filteredItems.length) % filteredItems.length,
+    )
+  }, [filteredItems.length])
+
+  const showNext = useCallback(() => {
+    setActiveIndex((prev) =>
+      prev === null ? null : (prev + 1) % filteredItems.length,
+    )
+  }, [filteredItems.length])
 
   useEffect(() => {
     if (activeIndex === null) return undefined
 
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeButtonRef.current?.focus()
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
-        setActiveIndex(null)
+        event.preventDefault()
+        closeLightbox()
       } else if (event.key === 'ArrowRight') {
-        setActiveIndex((prev) => (prev + 1) % filteredItems.length)
+        event.preventDefault()
+        showNext()
       } else if (event.key === 'ArrowLeft') {
-        setActiveIndex(
-          (prev) => (prev - 1 + filteredItems.length) % filteredItems.length,
-        )
+        event.preventDefault()
+        showPrevious()
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [activeIndex, filteredItems.length])
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = previousOverflow
+    }
+  }, [activeIndex, closeLightbox, showNext, showPrevious])
 
   const handleCategoryChange = (category) => {
     setSelectedCategory(category)
     setActiveIndex(null)
   }
 
+  const handleOpenLightbox = (index, event) => {
+    lastTriggerRef.current = event.currentTarget
+    setActiveIndex(index)
+  }
+
   return (
-    <section id="galeri" className="section section--white gallery-section">
+    <section
+      id="galeri"
+      className="section section--white gallery-section"
+      aria-labelledby="gallery-heading"
+    >
       <div className="container">
         <div className="section-header section-header--center">
           <span className="section-eyebrow">
             <Images size={14} aria-hidden="true" />
             Galeri Hunian
           </span>
-          <h2 className="section-title">Lihat Suasana Bryna Kos</h2>
+          <h2 id="gallery-heading" className="section-title">
+            Lihat Suasana Bryna Kos
+          </h2>
           <p className="section-subtitle">
             Jelajahi tampilan bangunan, kamar tipe reguler, dan fasilitas bersama yang
             tersedia di lingkungan kami.
@@ -78,13 +226,13 @@ function Gallery() {
               key={item.id}
               type="button"
               className="gallery-card"
-              onClick={() => setActiveIndex(index)}
+              onClick={(event) => handleOpenLightbox(index, event)}
               aria-label={`Perbesar gambar ${item.title}`}
             >
               <div className="gallery-card-media">
                 <img
                   src={item.src}
-                  alt={item.title}
+                  alt={`${item.title} — ${item.caption}`}
                   className="gallery-card-image"
                   loading="lazy"
                 />
@@ -107,33 +255,46 @@ function Gallery() {
           className="gallery-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={activeItem.title}
-          onClick={() => setActiveIndex(null)}
+          aria-labelledby="gallery-lightbox-title"
+          aria-describedby="gallery-lightbox-caption"
+          onClick={closeLightbox}
         >
           <div
             className="gallery-lightbox-content"
             onClick={(event) => event.stopPropagation()}
           >
-            <button
-              type="button"
-              className="gallery-lightbox-close"
-              aria-label="Tutup pratinjau gambar"
-              onClick={() => setActiveIndex(null)}
-            >
-              <X size={20} />
-            </button>
+            <div className="gallery-lightbox-header">
+              <span className="gallery-lightbox-counter" aria-live="polite">
+                {activeIndex + 1} / {filteredItems.length}
+              </span>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                className="gallery-lightbox-close"
+                aria-label="Tutup pratinjau gambar"
+                onClick={closeLightbox}
+              >
+                <X size={20} aria-hidden="true" />
+              </button>
+            </div>
 
-            <img
-              src={activeItem.src}
-              alt={activeItem.title}
-              className="gallery-lightbox-image"
-            />
+            <div className="gallery-lightbox-stage">
+              <img
+                src={activeItem.src}
+                alt={`${activeItem.title} — ${activeItem.caption}`}
+                className="gallery-lightbox-image"
+              />
+            </div>
 
             <div className="gallery-lightbox-footer">
-              <div>
+              <div className="gallery-lightbox-meta">
                 <span className="gallery-card-category">{activeItem.category}</span>
-                <h3 className="gallery-lightbox-title">{activeItem.title}</h3>
-                <p className="gallery-lightbox-caption">{activeItem.caption}</p>
+                <h3 id="gallery-lightbox-title" className="gallery-lightbox-title">
+                  {activeItem.title}
+                </h3>
+                <p id="gallery-lightbox-caption" className="gallery-lightbox-caption">
+                  {activeItem.caption}
+                </p>
               </div>
 
               {filteredItems.length > 1 && (
@@ -142,24 +303,17 @@ function Gallery() {
                     type="button"
                     className="gallery-nav-btn"
                     aria-label="Gambar sebelumnya"
-                    onClick={() =>
-                      setActiveIndex(
-                        (prev) =>
-                          (prev - 1 + filteredItems.length) % filteredItems.length,
-                      )
-                    }
+                    onClick={showPrevious}
                   >
-                    <ChevronLeft size={20} />
+                    <ChevronLeft size={20} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     className="gallery-nav-btn"
                     aria-label="Gambar berikutnya"
-                    onClick={() =>
-                      setActiveIndex((prev) => (prev + 1) % filteredItems.length)
-                    }
+                    onClick={showNext}
                   >
-                    <ChevronRight size={20} />
+                    <ChevronRight size={20} aria-hidden="true" />
                   </button>
                 </div>
               )}
