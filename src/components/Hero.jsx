@@ -88,18 +88,16 @@ function Hero() {
           <figure className="hero-image-card">
             <div className="hero-image-frame">
               <img
-                src={images.hero || '/images/hero/placeholder.svg'}
-                alt="Ilustrasi tampak depan bangunan dan lingkungan hunian Bryna Kos di Purwokerto"
+                src={images.hero || '/images/hero/WhatsApp%20Image%202026-12-14%20at%2020.21.54.jpeg'}
+                alt="Foto tampak depan bangunan dan lingkungan hunian Bryna Kos di Purwokerto"
                 className="hero-image"
-                width={800}
-                height={600}
               />
             </div>
 
             <figcaption className="hero-caption-bar">
               <span className="hero-caption-badge">{business.name}</span>
               <span className="hero-caption-text">
-                {business.city} &bull; Ilustrasi Lingkungan Hunian
+                {business.city} &bull; Tampak Depan Hunian
               </span>
             </figcaption>
           </figure>

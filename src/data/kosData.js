@@ -58,8 +58,8 @@ export const kosData = {
     isAvailable: false,
     statusMessage: 'Seluruh kamar saat ini telah terisi.',
     ctaText: 'Tanyakan Informasi Kamar',
-    image: '/images/rooms/placeholder.svg',
-    imageAlt: 'Ilustrasi Kamar Tipe Reguler Bryna Kos Purwokerto',
+    image: '/images/rooms/WhatsApp%20Image%202026-12-14%20at%2019.51.47.jpeg',
+    imageAlt: 'Foto Kamar Tipe Reguler Bryna Kos Purwokerto',
     facilities: [
       { id: 'ac', name: 'AC', detail: 'Pendingin ruangan di setiap kamar' },
       { id: 'kamar-mandi', name: 'Kamar mandi pribadi', detail: 'Privasi dan kebersihan lebih terjaga' },
@@ -114,9 +114,9 @@ export const kosData = {
   },
 
   images: {
-    hero: '/images/hero/placeholder.svg',
-    about: '/images/gallery/placeholder.svg',
-    room: '/images/rooms/placeholder.svg',
+    hero: '/images/hero/WhatsApp%20Image%202026-12-14%20at%2020.21.54.jpeg',
+    about: '/images/gallery/WhatsApp%20Image%202026-12-14%20at%2019.51.51.jpeg',
+    room: '/images/rooms/WhatsApp%20Image%202026-12-14%20at%2019.51.47.jpeg',
     facilities: '/images/facilities/placeholder.svg',
   },
 
