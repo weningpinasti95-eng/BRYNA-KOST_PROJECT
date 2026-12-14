@@ -1,9 +1,15 @@
-import { ExternalLink, Home, MessageCircle } from 'lucide-react'
+import { ExternalLink, Home, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { kosData } from '../data/kosData'
 import './Footer.css'
 
+const FOOTER_NAV_ITEMS = kosData.navigation
+  .filter((item) => item.href !== '#kontak')
+  .map((item) =>
+    item.href === '#tata-tertib' ? { ...item, label: 'Peraturan' } : item,
+  )
+
 function Footer() {
-  const { business, address, contact, navigation } = kosData
+  const { business, address, contact } = kosData
   const currentYear = new Date().getFullYear()
 
   return (
@@ -14,18 +20,21 @@ function Footer() {
             <span className="footer-brand-icon" aria-hidden="true">
               <Home size={18} />
             </span>
-            <span>{business.name}</span>
+            <span className="footer-brand-name">
+              <strong>{business.name}</strong>
+              <small>{business.city}</small>
+            </span>
           </a>
           <p className="footer-desc">
-            Hunian mahasiswa yang nyaman, praktis, dan strategis di kawasan Ledug,
-            Kembaran, Purwokerto, Jawa Tengah.
+            Hunian mahasiswa yang nyaman, praktis, dan strategis dengan akses mudah
+            ke area kampus, pusat kota, serta fasilitas umum di Purwokerto.
           </p>
         </div>
 
-        <div>
-          <h3 className="footer-heading">Navigasi</h3>
+        <nav className="footer-nav-col" aria-label="Navigasi cepat">
+          <h2 className="footer-heading">Navigasi</h2>
           <ul className="footer-links">
-            {navigation.map((item) => (
+            {FOOTER_NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="footer-link">
                   {item.label}
@@ -33,14 +42,30 @@ function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
-        <div>
-          <h3 className="footer-heading">Alamat &amp; Kontak</h3>
-          <p className="footer-address">{address.full}</p>
+        <div className="footer-contact-col">
+          <h2 className="footer-heading">Alamat &amp; Kontak</h2>
+          <address className="footer-address">
+            <MapPin size={15} className="footer-inline-icon" aria-hidden="true" />
+            <span>{address.full}</span>
+          </address>
+
           <p className="footer-contact-line">
-            Pengelola: <strong>{contact.person}</strong> ({contact.whatsappDisplay})
+            <Phone size={15} className="footer-inline-icon" aria-hidden="true" />
+            <span>
+              {contact.person} &middot;{' '}
+              <a
+                href={contact.whatsappInquiryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-wa-link"
+              >
+                {contact.whatsappDisplay}
+              </a>
+            </span>
           </p>
+
           <div className="footer-cta-links">
             <a
               href={contact.whatsappInquiryUrl}
