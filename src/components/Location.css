@@ -1,0 +1,104 @@
+.location-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.location-address {
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-dark-brown);
+  line-height: 1.6;
+}
+
+.location-access-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: grid;
+  gap: 12px;
+}
+
+.location-access-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+}
+
+.location-access-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  color: var(--color-warm-brown);
+}
+
+.location-access-title {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--color-dark-brown);
+}
+
+.location-access-note {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-muted-text);
+}
+
+.location-map-card {
+  padding: 14px;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.location-map-frame {
+  overflow: hidden;
+  border-radius: calc(var(--radius-xl) - 10px);
+  background-color: var(--color-cream);
+  aspect-ratio: 4 / 3;
+}
+
+.location-map-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.location-map-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 6px 4px;
+  font-size: 0.86rem;
+  color: var(--color-muted-text);
+}
+
+.location-map-link {
+  font-weight: 700;
+  color: var(--color-dark-brown);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+}

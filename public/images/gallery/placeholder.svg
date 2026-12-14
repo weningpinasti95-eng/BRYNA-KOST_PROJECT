@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Ilustrasi Lingkungan dan Fasilitas Bryna Kos">
+  <rect width="800" height="540" fill="#F8F5EF"/>
+  <rect x="48" y="48" width="704" height="444" rx="20" fill="#FFFFFF" stroke="#E9DFD0" stroke-width="2"/>
+  <!-- Warm decorative arch -->
+  <path d="M120 420 L120 220 A160 160 0 0 1 440 220 L440 420 Z" fill="#E9DFD0" opacity="0.65"/>
+  <rect x="175" y="250" width="210" height="135" rx="12" fill="#FFFFFF" stroke="#D5C4B0" stroke-width="2"/>
+  <rect x="195" y="272" width="170" height="82" rx="8" fill="#F8F5EF"/>
+  <circle cx="280" cy="313" r="24" fill="#8B6F55" opacity="0.2"/>
+  <path d="M266 314 Q280 300 294 314" fill="none" stroke="#49382B" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="280" cy="322" r="3" fill="#49382B"/>
+  <!-- Right side architectural details -->
+  <rect x="485" y="135" width="200" height="250" rx="14" fill="#49382B"/>
+  <rect x="505" y="155" width="160" height="120" rx="8" fill="#8B6F55"/>
+  <circle cx="585" cy="215" r="34" fill="#F8F5EF" opacity="0.9"/>
+  <path d="M570 215 L585 200 L600 215 L595 215 L595 230 L575 230 L575 215 Z" fill="#49382B"/>
+  <text x="585" y="325" text-anchor="middle" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="16" font-weight="700" fill="#F8F5EF">BRYNA KOS</text>
+  <text x="585" y="349" text-anchor="middle" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="13" fill="#E9DFD0">Ledug, Kembaran</text>
+  <rect x="235" y="432" width="330" height="38" rx="19" fill="#8B6F55"/>
+  <text x="400" y="456" text-anchor="middle" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">HUNIAN NYAMAN &amp; STRATEGIS</text>
+</svg>

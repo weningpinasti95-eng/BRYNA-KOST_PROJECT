@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Ilustrasi Kamar Reguler Bryna Kos">
+  <rect width="800" height="560" fill="#F8F5EF"/>
+  <!-- Room background wall & floor -->
+  <rect x="40" y="40" width="720" height="360" rx="16" fill="#FFFFFF" stroke="#E9DFD0" stroke-width="2"/>
+  <path d="M40 390 L760 390 L760 500 Q760 520 740 520 L60 520 Q40 520 40 500 Z" fill="#E9DFD0"/>
+  <!-- Window with warm daylight -->
+  <rect x="95" y="95" width="170" height="150" rx="10" fill="#F8F5EF" stroke="#8B6F55" stroke-width="3"/>
+  <line x1="180" y1="95" x2="180" y2="245" stroke="#8B6F55" stroke-width="2"/>
+  <line x1="95" y1="170" x2="265" y2="170" stroke="#8B6F55" stroke-width="2"/>
+  <!-- AC unit -->
+  <rect x="330" y="75" width="160" height="42" rx="10" fill="#F8F5EF" stroke="#D5C4B0" stroke-width="2"/>
+  <line x1="348" y1="104" x2="472" y2="104" stroke="#8B6F55" stroke-width="2" stroke-linecap="round"/>
+  <!-- Wardrobe -->
+  <rect x="575" y="120" width="130" height="270" rx="8" fill="#8B6F55"/>
+  <line x1="640" y1="120" x2="640" y2="390" stroke="#49382B" stroke-width="2"/>
+  <rect x="626" y="235" width="6" height="26" rx="3" fill="#E9DFD0"/>
+  <rect x="648" y="235" width="6" height="26" rx="3" fill="#E9DFD0"/>
+  <!-- Bed -->
+  <rect x="105" y="275" width="275" height="125" rx="10" fill="#49382B"/>
+  <rect x="115" y="250" width="255" height="72" rx="10" fill="#F8F5EF" stroke="#D5C4B0" stroke-width="2"/>
+  <rect x="130" y="262" width="85" height="36" rx="8" fill="#E9DFD0"/>
+  <rect x="115" y="305" width="255" height="65" rx="6" fill="#8B6F55" opacity="0.85"/>
+  <!-- Study desk & chair -->
+  <rect x="415" y="295" width="130" height="14" rx="4" fill="#49382B"/>
+  <rect x="425" y="309" width="10" height="85" fill="#8B6F55"/>
+  <rect x="525" y="309" width="10" height="85" fill="#8B6F55"/>
+  <rect x="445" y="248" width="52" height="47" rx="4" fill="#E9DFD0" stroke="#8B6F55" stroke-width="2"/>
+  <rect x="467" y="280" width="8" height="15" fill="#49382B"/>
+  <!-- Warm lamp -->
+  <line x1="518" y1="295" x2="518" y2="262" stroke="#49382B" stroke-width="3"/>
+  <path d="M503 262 L533 262 L525 242 L511 242 Z" fill="#8B6F55"/>
+  <!-- Label -->
+  <rect x="250" y="438" width="300" height="44" rx="22" fill="#49382B"/>
+  <text x="400" y="465" text-anchor="middle" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="15" font-weight="600" fill="#F8F5EF">KAMAR TIPE REGULER • BRYNA KOS</text>
+</svg>

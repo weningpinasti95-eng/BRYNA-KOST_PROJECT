@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Ilustrasi Fasilitas Umum Bryna Kos">
+  <rect width="800" height="540" fill="#F8F5EF"/>
+  <rect x="50" y="50" width="700" height="440" rx="20" fill="#FFFFFF" stroke="#E9DFD0" stroke-width="2"/>
+  <rect x="90" y="110" width="280" height="270" rx="16" fill="#E9DFD0" opacity="0.6"/>
+  <rect x="430" y="110" width="280" height="270" rx="16" fill="#49382B"/>
+  <circle cx="230" cy="220" r="46" fill="#8B6F55" opacity="0.22"/>
+  <path d="M202 224 Q230 198 258 224" fill="none" stroke="#49382B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M212 234 Q230 218 248 234" fill="none" stroke="#49382B" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="230" cy="245" r="4.5" fill="#49382B"/>
+  <text x="230" y="305" text-anchor="middle" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="18" font-weight="700" fill="#292522">Wi-Fi Cepat</text>
+  <rect x="515" y="185" width="110" height="70" rx="10" fill="#8B6F55"/>
+  <text x="570" y="230" text-anchor="middle" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="30" font-weight="800" fill="#F8F5EF">P</text>
+  <text x="570" y="305" text-anchor="middle" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="18" font-weight="700" fill="#F8F5EF">Area Parkir</text>
+  <rect x="260" y="422" width="280" height="38" rx="19" fill="#8B6F55"/>
+  <text x="400" y="446" text-anchor="middle" font-family="Plus Jakarta Sans, DM Sans, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">FASILITAS BERSAMA</text>
+</svg>

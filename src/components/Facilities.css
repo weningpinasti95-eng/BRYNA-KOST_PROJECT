@@ -1,0 +1,114 @@
+.facilities-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.facilities-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.facility-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.facility-card-icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background-color: var(--color-cream);
+  color: var(--color-dark-brown);
+  border: 1px solid var(--color-border);
+}
+
+.facility-card-title {
+  margin-bottom: 6px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--color-dark-brown);
+}
+
+.facility-card-desc {
+  margin-bottom: 0;
+  font-size: 0.94rem;
+  color: var(--color-muted-text);
+  line-height: 1.6;
+}
+
+.facility-summary-box {
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border-strong);
+}
+
+.facility-summary-title {
+  margin-bottom: 14px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--color-dark-brown);
+}
+
+.facility-summary-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.facility-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-dark-text);
+}
+
+.facility-summary-item svg {
+  flex-shrink: 0;
+  color: var(--color-warm-brown);
+}
+
+.facilities-image-frame {
+  padding: 14px;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.facilities-image {
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius-xl) - 10px);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (max-width: 960px) {
+  .facilities-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .facility-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
